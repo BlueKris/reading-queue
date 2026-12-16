@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bluekris/reading-queue",
+	"title": "Reading Queue",
+	"version": "1.0.0",
+	"description": "Feature the latest posts from one category or the whole site.",
+	"category": "widgets",
+	"icon": "list-view",
+	"keywords": [ "latest", "posts", "category" ],
+	"textdomain": "reading-queue",
+	"attributes": {
+		"heading": { "type": "string" },
+		"categoryId": { "type": "integer", "default": 0 },
+		"count": { "type": "integer", "default": 3 },
+		"showDate": { "type": "boolean", "default": true },
+		"tone": { "type": "string", "enum": [ "paper", "ink" ], "default": "paper" }
+	},
+	"supports": { "html": false, "align": [ "wide" ] },
+	"editorScript": "file:./editor.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

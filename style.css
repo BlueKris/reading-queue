@@ -1,0 +1,70 @@
+.wp-block-bluekris-reading-queue.rq {
+	--rq-bg: #f7f5eb;
+	--rq-text: #142f31;
+	--rq-muted: #50635c;
+	--rq-accent: #ae431f;
+	--rq-line: #c9cfc2;
+	container-type: inline-size;
+	box-sizing: border-box;
+	padding: clamp(20px, 4vw, 42px);
+	background: var(--rq-bg);
+	color: var(--rq-text);
+	border-radius: 12px;
+	font-family: system-ui, sans-serif;
+}
+.wp-block-bluekris-reading-queue.rq--ink {
+	--rq-bg: #102f31;
+	--rq-text: #fff9e9;
+	--rq-muted: #b6cec8;
+	--rq-accent: #ffad79;
+	--rq-line: #406061;
+}
+.rq .rq__heading {
+	display: flex;
+	align-items: center;
+	gap: .4em;
+	margin: 0 0 .65em;
+	font: normal clamp(30px, 7cqi, 50px)/1.1 Georgia, serif;
+	letter-spacing: -.04em;
+	color: inherit;
+	overflow-wrap: anywhere;
+}
+.rq .rq__heading::before {
+	content: "";
+	flex: none;
+	width: .42em;
+	height: .65em;
+	background: var(--rq-accent);
+	clip-path: polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);
+}
+.rq .rq__list { list-style: none; padding: 0; margin: 0; }
+.rq .rq__item {
+	display: grid;
+	grid-template-columns: 2ch 1fr auto auto;
+	align-items: center;
+	gap: 6px clamp(12px, 3cqi, 24px);
+	border-top: 1px solid var(--rq-line);
+	margin: 0;
+	padding: 21px 0;
+	line-height: 1.4;
+}
+.rq .rq__item:last-child { padding-bottom: 0; }
+.rq .rq__link {
+	color: inherit;
+	font-size: clamp(17px, 3.2cqi, 22px);
+	font-weight: 600;
+	letter-spacing: -.025em;
+	overflow-wrap: anywhere;
+	text-decoration: none;
+}
+.rq .rq__link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+.rq .rq__link:focus-visible { outline: 2px solid var(--rq-accent); outline-offset: 4px; }
+.rq .rq__index { font: 600 14px/1.4 monospace; color: var(--rq-accent); }
+.rq .rq__date { font-size: 13px; color: var(--rq-muted); }
+.rq .rq__arrow { grid-column: 4; color: var(--rq-accent); font: 24px/1 system-ui, sans-serif; }
+.rq:dir(rtl) .rq__arrow { transform: scaleX(-1); }
+@container (max-width: 480px) {
+	.rq .rq__item { grid-template-columns: 2ch 1fr auto; }
+	.rq .rq__date { grid-area: 2 / 2; }
+	.rq .rq__arrow { grid-area: 1 / 3; }
+}
